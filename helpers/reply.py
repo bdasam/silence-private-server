@@ -22,6 +22,29 @@ def valid_text_arg(text):
     return isinstance(text, str) and bool(TEXT_ARG_RE.match(text)) and text.strip() == text and text != ""
 
 
+# SIM ICCIDs (89 + 16-18 digits) anywhere in a frame
+ICCID_RE = re.compile(r"(?<!\d)89\d{16,18}(?!\d)")
+
+
+def raw_text(data):
+    """Printable text of one socket frame (bytes), private fields blanked, or None
+    for a frame with no text (ACK bytes, binary Z frames)."""
+    raw = bytes(data)
+    if not raw or raw[:1] not in (b"$", b"T"):
+        return None
+    text = raw.decode(errors="replace").strip("\r\n\x00 ")
+    if not text:
+        return None
+    if text.startswith("$STMS,"):
+        fields = text.split(",")
+        for i in STMS_PRIVATE:
+            if i < len(fields):
+                fields[i] = PRIVATE
+        text = ",".join(fields)
+    text = ICCID_RE.sub(PRIVATE, text)
+    return text[:REPLY_MAX]
+
+
 def reply_text(data):
     """Reply text for one vehicle frame (bytes), or None if it isn't a reply."""
     text = bytes(data).decode(errors="replace").strip("\r\n\x00 ")

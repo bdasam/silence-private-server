@@ -1,5 +1,6 @@
 from helpers.constants import *
 import paho.mqtt.client as mqtt
+import json
 import logging
 import time
 from pubsub import pub
@@ -83,6 +84,8 @@ class MQTTService:
             pub.subscribe(self.command_result, imei_topic(TOPIC_COMMAND_RESULT, self.imei))
 
             pub.subscribe(self.command_reply, imei_topic(TOPIC_COMMAND_REPLY, self.imei))
+            pub.subscribe(self.raw_frame, imei_topic(TOPIC_RAW_FRAME, self.imei))
+            pub.subscribe(self.conn_state, imei_topic(TOPIC_CONN, self.imei))
 
             self.client.loop_start()
 
@@ -101,6 +104,13 @@ class MQTTService:
     def command_reply(self, reply):
         # Not retained: a reply belongs to the moment it arrived
         self.publish(self.build_topic(MQTT_REPLY), reply)
+
+    def raw_frame(self, direction, text, at):
+        self.publish(self.build_topic(MQTT_RAW), json.dumps({"dir": direction, "text": text, "at": at}))
+
+    def conn_state(self, state, at, peer=""):
+        self.publish(self.build_topic(MQTT_CONN), json.dumps({"state": state, "at": at, "peer": peer}),
+                     retain=True)
 
     def publish_scooter_status(self, scooter_status):
         log.debug(f"Publishing scooter status: {scooter_status} for IMEI: {self.imei}")

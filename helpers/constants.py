@@ -26,3 +26,11 @@ RAW_COMMAND_CODE = 'RAW_COMMAND'
 # TCU reply text (e.g. "$FIND,OK"), published on MQTT <prefix>/<IMEI>/reply
 TOPIC_COMMAND_REPLY = 'command_reply'
 MQTT_REPLY = 'reply'
+
+# Every text frame on the vehicle socket, both ways ($ strings, TEST:...), for the
+# temporary AT406 test page: MQTT <prefix>/<IMEI>/raw (JSON {dir, text, at}).
+# Connection state: MQTT <prefix>/<IMEI>/conn (retained JSON {state, at, peer}).
+TOPIC_RAW_FRAME = 'raw_frame'
+TOPIC_CONN = 'conn_state'
+MQTT_RAW = 'raw'
+MQTT_CONN = 'conn'

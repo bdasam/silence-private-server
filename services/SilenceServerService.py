@@ -9,7 +9,7 @@ from _thread import *
 from helpers.constants import *
 from helpers.messageParser import MessageParser
 from helpers.command import Command
-from helpers.reply import reply_text
+from helpers.reply import reply_text, raw_text
 
 from services.CommandService import CommandService
 from services.DBService import DBService
@@ -94,6 +94,8 @@ class SilenceServerService(threading.Thread):
 
             # Verify if IMEI is correct
             if retrievedIMEI == self.IMEI:
+                for message in messages:
+                    self.publish_raw("rx", message["data"])
                 # Signal any existing thread to exit, then take its slot.
                 # Prevents "two valid login" deadlock when an old thread is
                 # blocked on a slow _telegramReceiver and can't observe
@@ -129,6 +131,8 @@ class SilenceServerService(threading.Thread):
 
                 else:
                     scooterSocket.send(self.ACKresponse)
+                    log.info("login correct sending ack")
+                self.publish_conn("connected", scooterSocket)
 
             else:           # If IMEI is wrong throw an exception and close everything
                 log.error("no my IMEI")
@@ -186,6 +190,7 @@ class SilenceServerService(threading.Thread):
                     try:
                         log.info(f"Sending command to scooter: {command.get_command()}")
                         scooterSocket.send(command.get_command())
+                        self.publish_raw("tx", command.get_command())
                         log.info(f"sent command to scooter")
                         self.commandService.command_executed(command, "Ok".encode())
                     except Exception as e:
@@ -237,6 +242,7 @@ class SilenceServerService(threading.Thread):
                             if data.decode()[:5] == "$RCAN": # Don't send Silence the magic tricks we do on CAN
                                 continue
                             scooterSocket.send(data)
+                            self.publish_raw("tx", data)
                             log.info(f"sent to scooter the data from silence {data} (IMEI {self.IMEI})")
 
                     #else:
@@ -261,7 +267,32 @@ class SilenceServerService(threading.Thread):
             if did_increment_count:
                 with self.connectionLock:
                     self.connectionCount = max(0, self.connectionCount - 1)
+                    left = self.connectionCount
+                if left == 0:
+                    self.publish_conn("disconnected")
             log.info("closing thread, connected clients: "+str(self.connectionCount))
+
+    def publish_raw(self, direction, data):
+        """One text frame on the vehicle socket ("rx" from the car, "tx" to it)."""
+        try:
+            text = raw_text(data)
+            if text is not None:
+                pub.sendMessage(imei_topic(TOPIC_RAW_FRAME, self.IMEI), direction=direction,
+                                text=text, at=time.time())
+        except Exception:
+            log.exception(f"raw frame publish failed (IMEI ...{self.IMEI[-4:]})")
+
+    def publish_conn(self, state, sock=None):
+        try:
+            peer = ""
+            if sock is not None:
+                try:
+                    peer = str(sock.getpeername()[0])
+                except Exception:
+                    pass
+            pub.sendMessage(imei_topic(TOPIC_CONN, self.IMEI), state=state, at=time.time(), peer=peer)
+        except Exception:
+            log.exception(f"conn publish failed (IMEI ...{self.IMEI[-4:]})")
 
     def publish_reply(self, data):
         """The car's text answer ($FIND,OK, TEST:...) to MQTT <prefix>/<IMEI>/reply."""
@@ -315,6 +346,8 @@ class SilenceServerService(threading.Thread):
             imei = getattr(self, "IMEI", None)
             if imei:
                 pub.sendMessage(imei_topic(TOPIC_SOCKET, imei), receiver = receiverName, data=data)
+                if receiverName == "A":
+                    self.publish_raw("rx", data)
 
 
         scooterSocket.settimeout(primoTimeout)
