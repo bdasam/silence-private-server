@@ -27,6 +27,7 @@ S04 = {
     "S04_LOCATE": "$FIND,0,19,1,5,1", "S04_POLL": "$POLL", "S04_LOGIN": "$LOGN",
     "S04_MESSAGE": "$MESG,{text}, 5",
     "S04_POWER_ON": "$PUNL,1$DIAG,1,50$SDIG,2,1", "S04_POWER_OFF": "$SDIG,2,0",
+    "S04_POWER_OFF_SILENCE": "$DIAG,1,500$STMS$SDIG,2,0",   # temporary AT406 page only
     "S04_REBOOT": "$BOOT",
 }
 
