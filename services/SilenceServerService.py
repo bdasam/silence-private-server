@@ -368,6 +368,8 @@ class SilenceServerService(threading.Thread):
                     protocol = "Astra"
                 elif int(data[-1]) == 90:   #message starting with Z
                     protocol = "Z"
+                elif int(data[-1]) == 88:   # 'X': Astra protocol X reports (AT406U F7.0.83, login ";X;1"), framed like Z
+                    protocol = "X"
                 elif int(data[-1]) == 6:    #ACK message
                     _messageReceived(messages,data,"ACK")
                     continue
@@ -383,7 +385,7 @@ class SilenceServerService(threading.Thread):
                     if protocol in ("Astra", "Text") and int(data[-1]) == 10 and int(data[-2]) == 13: #check for end of message started with $ (or TEST:)
                         _messageReceived(messages,data,protocol)
                         break
-                    elif protocol == "Z" and len(data) >= 3 and int.from_bytes(data[1:3], byteorder='big') == len(data):    #check for end of message started with Z
+                    elif protocol in ("Z", "X") and len(data) >= 3 and int.from_bytes(data[1:3], byteorder='big') == len(data):    #check for end of message started with Z (or X)
                         _messageReceived(messages,data,protocol)
                         break
 

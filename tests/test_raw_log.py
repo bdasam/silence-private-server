@@ -70,3 +70,32 @@ def test_mqtt_service_publishes_raw_and_retained_conn():
     service.conn_state("connected", 2.0, "203.0.113.9")
     assert sent[0][0].endswith(f"/{IMEI_A}/raw") and json.loads(sent[0][1])["text"] == "$POLL"
     assert sent[1][0].endswith(f"/{IMEI_A}/conn") and sent[1][2] is True
+
+
+def x_frame(n=40):
+    body = bytes(i % 256 for i in range(n - 3))
+    return b"X" + n.to_bytes(2, "big") + body
+
+
+def test_protocol_x_report_is_acked_logged_and_keeps_the_socket_open():
+    frames = []
+
+    def on_raw(direction, text, at):
+        frames.append((direction, text))
+
+    pub.subscribe(on_raw, imei_topic(TOPIC_RAW_FRAME, IMEI_A))
+    service = SilenceServerService(server_config(), IMEI_A)
+    vehicle, server_side = socket.socketpair()
+    try:
+        threading.Thread(target=service.handle_client, args=(server_side,), daemon=True).start()
+        vehicle.sendall(login_frame(IMEI_A))
+        assert read_for(vehicle, 0.5) == b"\x06"
+        vehicle.sendall(x_frame(414))
+        assert read_for(vehicle, 0.8) == b"\x06"          # ACKed, not dropped
+        service.commandService.command_received("S04_POLL", "")
+        assert b"$POLL\r\n" in read_for(vehicle, 1.0)     # connection still up
+        assert any(d == "rx" and t.startswith("X[414 bytes] 58019e") for d, t in frames)
+    finally:
+        vehicle.close()
+        service.stop()
+        pub.unsubscribe(on_raw, imei_topic(TOPIC_RAW_FRAME, IMEI_A))

@@ -30,6 +30,9 @@ def raw_text(data):
     """Printable text of one socket frame (bytes), private fields blanked, or None
     for a frame with no text (ACK bytes, binary Z frames)."""
     raw = bytes(data)
+    if raw[:1] == b"X" and len(raw) >= 3:
+        # Binary protocol X report (not decoded yet): length and hex, capped
+        return (f"X[{len(raw)} bytes] " + raw.hex())[:REPLY_MAX]
     if not raw or raw[:1] not in (b"$", b"T"):
         return None
     text = raw.decode(errors="replace").strip("\r\n\x00 ")
