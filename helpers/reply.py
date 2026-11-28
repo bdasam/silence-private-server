@@ -33,7 +33,7 @@ def raw_text(data):
     if raw[:1] == b"X" and len(raw) >= 3:
         # Binary protocol X report (not decoded yet): length and hex, capped
         return (f"X[{len(raw)} bytes] " + raw.hex())[:REPLY_MAX]
-    if not raw or raw[:1] not in (b"$", b"T"):
+    if not raw or raw[:1] not in (b"$", b"T", b","):
         return None
     text = raw.decode(errors="replace").strip("\r\n\x00 ")
     if not text:

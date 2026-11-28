@@ -364,6 +364,8 @@ class SilenceServerService(threading.Thread):
                     return messages,1
                 data += byte
 
+                if textFrames and int(data[-1]) in (10, 13):   # stray CR/LF between replies (AT406U: "$FIND,ER\r\n\r\n,UN\r\n")
+                    continue
                 if len(data) > 0 and int(data[-1]) == 36: #message starting with $
                     protocol = "Astra"
                 elif int(data[-1]) == 90:   #message starting with Z
@@ -374,6 +376,8 @@ class SilenceServerService(threading.Thread):
                     _messageReceived(messages,data,"ACK")
                     continue
                 elif int(data[-1]) == 84 and textFrames:  # 'T': S04 "TEST:..." self-test reply, no leading $
+                    protocol = "Text"
+                elif int(data[-1]) == 44 and textFrames:  # ',': reply reason after "$XXXX,ER" (AT406U ",UN")
                     protocol = "Text"
                 scooterSocket.settimeout(secondoTimeout)
                 while 1:
