@@ -229,5 +229,21 @@
         "command": "$RCAN,4C0\r\n",
         "maxretry": 1,
         "timeout": 60
+    },
+    "S04_SIL_WINDOWS_DOWN": {
+        "command": "$SCAN,4E1,0,1,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F1,0,1,80,0,0,0,0,0,0,0\r\n",
+        "maxretry": 1,
+        "timeout": 60
+    },
+    "S04_SIL_WINDOWS_UP": {
+        "command": "$SCAN,4E1,0,1,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F1,0,1,40,0,0,0,0,0,0,0\r\n",
+        "maxretry": 1,
+        "timeout": 60
+    },
+    "S04_DASH_MTFT": {
+        "command": "$MTFT,\"{text}\",0,10\r\n",
+        "maxretry": 1,
+        "timeout": 60,
+        "text_param": true
     }
 }

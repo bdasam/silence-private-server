@@ -30,6 +30,11 @@ S04 = {
     "S04_POWER_OFF_SILENCE": "$DIAG,1,500$STMS$SDIG,2,0",   # temporary AT406 page only
     "S04_CAN_2A9": "$RCAN,2A9", "S04_CAN_330": "$RCAN,330",  # temporary AT406 page: CAN reads
     "S04_CAN_4E1": "$RCAN,4E1", "S04_CAN_4F1": "$RCAN,4F1", "S04_CAN_4E0": "$RCAN,4E0", "S04_CAN_4C0": "$RCAN,4C0",
+    # Both windows: Silence's two window strings chained with a 50 ms $DIAG pause (as Silence's sequences do)
+    "S04_SIL_WINDOWS_DOWN": "$SCAN,4E1,0,1,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F1,0,1,80,0,0,0,0,0,0,0",
+    "S04_SIL_WINDOWS_UP": "$SCAN,4E1,0,1,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F1,0,1,40,0,0,0,0,0,0,0",
+    # Dash text via $MTFT (F7.0.83 handler FUN_0803663c; $MESG is a stub)
+    "S04_DASH_MTFT": '$MTFT,"{text}",0,10',
     # Silence Suite's own S04 checker strings (ConnectivityCheckerResult.cs, VehicleType.CAR)
     "S04_SIL_POWER_ON": "$PUNL,1$DIAG,1,50$SDIG,2,1$DIAG,1,1000$SCAN,4E0,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F0,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4C1,0,8,40,0,0,0,0,0,0,0$DIAG,1,500$STMS$SDIG,2,0",
     "S04_SIL_LOCK_FULL": "$SDIG,2,1$DIAG,1,1000$SCAN,4E0,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F0,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4C1,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4E1,0,1,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F1,0,1,40,0,0,0,0,0,0,0$DIAG,1,5000$STMS$SDIG,2,0",
