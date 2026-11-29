@@ -29,6 +29,20 @@ S04 = {
     "S04_POWER_ON": "$PUNL,1$DIAG,1,50$SDIG,2,1", "S04_POWER_OFF": "$SDIG,2,0",
     "S04_POWER_OFF_SILENCE": "$DIAG,1,500$STMS$SDIG,2,0",   # temporary AT406 page only
     "S04_CAN_2A9": "$RCAN,2A9", "S04_CAN_330": "$RCAN,330",  # temporary AT406 page: CAN reads
+    # Silence Suite's own S04 checker strings (ConnectivityCheckerResult.cs, VehicleType.CAR)
+    "S04_SIL_POWER_ON": "$PUNL,1$DIAG,1,50$SDIG,2,1$DIAG,1,1000$SCAN,4E0,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F0,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4C1,0,8,40,0,0,0,0,0,0,0$DIAG,1,500$STMS$SDIG,2,0",
+    "S04_SIL_LOCK_FULL": "$SDIG,2,1$DIAG,1,1000$SCAN,4E0,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F0,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4C1,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4E1,0,1,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F1,0,1,40,0,0,0,0,0,0,0$DIAG,1,5000$STMS$SDIG,2,0",
+    "S04_SIL_UNLOCK_FULL": "$SDIG,2,1$DIAG,1,1000$SCAN,4E0,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F0,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4C1,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4E1,0,1,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F1,0,1,80,0,0,0,0,0,0,0$DIAG,1,500$STMS$SDIG,2,0",
+    "S04_SIL_DOORS_LOCK": "$SDIG,2,1$DIAG,1,1000$SCAN,4E0,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F0,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4C1,0,8,80,0,0,0,0,0,0,0$DIAG,1,500$STMS$SDIG,2,0",
+    "S04_SIL_DOORS_UNLOCK": "$SDIG,2,1$DIAG,1,1000$SCAN,4E0,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F0,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4C1,0,8,40,0,0,0,0,0,0,0$DIAG,1,500$STMS$SDIG,2,0",
+    "S04_SIL_AC_COLD": "$SCAN,4C0,0,3,0,B0,0,0,0,0,0,0",
+    "S04_SIL_AC_HEAT": "$SCAN,4C0,0,3,0,A0,0,0,0,0,0,0",
+    "S04_SIL_AC_DEMIST": "$SCAN,4C0,0,3,0,8,0,0,0,0,0,0",
+    "S04_SIL_AC_OFF": "$SCAN,4C0,0,3,0,50,0,0,0,0,0,0",
+    "S04_SIL_RIGHT_WINDOWS_UP": "$SCAN,4F1,0,1,40,0,0,0,0,0,0,0",
+    "S04_SIL_RIGHT_WINDOWS_DOWN": "$SCAN,4F1,0,1,80,0,0,0,0,0,0,0",
+    "S04_SIL_LEFT_WINDOWS_UP": "$SCAN,4E1,0,1,40,0,0,0,0,0,0,0",
+    "S04_SIL_LEFT_WINDOWS_DOWN": "$SCAN,4E1,0,1,80,0,0,0,0,0,0,0",
     "S04_REBOOT": "$BOOT",
 }
 
@@ -52,7 +66,7 @@ def test_no_forbidden_strings_in_definitions():
         for bad in ("$FACT", "$LOAD", "$DBUG", "$DIAG,3", "$SCAN,31A", "$SCAN,233", "$IPAD1", "$PORT1", "$APAD,"):
             assert bad not in cmd, name
         if "$SCAN" in cmd:
-            assert name == "S04_TRANSPORT_MODE"
+            assert name == "S04_TRANSPORT_MODE" or name.startswith("S04_SIL_"), name
 
 
 @pytest.mark.parametrize("text,ok", [

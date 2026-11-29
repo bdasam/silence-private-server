@@ -144,5 +144,70 @@
         "command": "$RCAN,330\r\n",
         "maxretry": 1,
         "timeout": 60
+    },
+    "S04_SIL_POWER_ON": {
+        "command": "$PUNL,1$DIAG,1,50$SDIG,2,1$DIAG,1,1000$SCAN,4E0,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F0,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4C1,0,8,40,0,0,0,0,0,0,0$DIAG,1,500$STMS$SDIG,2,0\r\n",
+        "maxretry": 1,
+        "timeout": 60
+    },
+    "S04_SIL_LOCK_FULL": {
+        "command": "$SDIG,2,1$DIAG,1,1000$SCAN,4E0,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F0,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4C1,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4E1,0,1,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F1,0,1,40,0,0,0,0,0,0,0$DIAG,1,5000$STMS$SDIG,2,0\r\n",
+        "maxretry": 1,
+        "timeout": 60
+    },
+    "S04_SIL_UNLOCK_FULL": {
+        "command": "$SDIG,2,1$DIAG,1,1000$SCAN,4E0,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F0,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4C1,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4E1,0,1,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F1,0,1,80,0,0,0,0,0,0,0$DIAG,1,500$STMS$SDIG,2,0\r\n",
+        "maxretry": 1,
+        "timeout": 60
+    },
+    "S04_SIL_DOORS_LOCK": {
+        "command": "$SDIG,2,1$DIAG,1,1000$SCAN,4E0,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F0,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4C1,0,8,80,0,0,0,0,0,0,0$DIAG,1,500$STMS$SDIG,2,0\r\n",
+        "maxretry": 1,
+        "timeout": 60
+    },
+    "S04_SIL_DOORS_UNLOCK": {
+        "command": "$SDIG,2,1$DIAG,1,1000$SCAN,4E0,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F0,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4C1,0,8,40,0,0,0,0,0,0,0$DIAG,1,500$STMS$SDIG,2,0\r\n",
+        "maxretry": 1,
+        "timeout": 60
+    },
+    "S04_SIL_AC_COLD": {
+        "command": "$SCAN,4C0,0,3,0,B0,0,0,0,0,0,0\r\n",
+        "maxretry": 1,
+        "timeout": 60
+    },
+    "S04_SIL_AC_HEAT": {
+        "command": "$SCAN,4C0,0,3,0,A0,0,0,0,0,0,0\r\n",
+        "maxretry": 1,
+        "timeout": 60
+    },
+    "S04_SIL_AC_DEMIST": {
+        "command": "$SCAN,4C0,0,3,0,8,0,0,0,0,0,0\r\n",
+        "maxretry": 1,
+        "timeout": 60
+    },
+    "S04_SIL_AC_OFF": {
+        "command": "$SCAN,4C0,0,3,0,50,0,0,0,0,0,0\r\n",
+        "maxretry": 1,
+        "timeout": 60
+    },
+    "S04_SIL_RIGHT_WINDOWS_UP": {
+        "command": "$SCAN,4F1,0,1,40,0,0,0,0,0,0,0\r\n",
+        "maxretry": 1,
+        "timeout": 60
+    },
+    "S04_SIL_RIGHT_WINDOWS_DOWN": {
+        "command": "$SCAN,4F1,0,1,80,0,0,0,0,0,0,0\r\n",
+        "maxretry": 1,
+        "timeout": 60
+    },
+    "S04_SIL_LEFT_WINDOWS_UP": {
+        "command": "$SCAN,4E1,0,1,40,0,0,0,0,0,0,0\r\n",
+        "maxretry": 1,
+        "timeout": 60
+    },
+    "S04_SIL_LEFT_WINDOWS_DOWN": {
+        "command": "$SCAN,4E1,0,1,80,0,0,0,0,0,0,0\r\n",
+        "maxretry": 1,
+        "timeout": 60
     }
 }
