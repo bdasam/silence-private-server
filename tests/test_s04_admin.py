@@ -33,6 +33,9 @@ S04 = {
     # Both windows: Silence's two window strings chained with a 50 ms $DIAG pause (as Silence's sequences do)
     "S04_SIL_WINDOWS_DOWN": "$SCAN,4E1,0,1,80,0,0,0,0,0,0,0$DIAG,1,500$SCAN,4F1,0,1,80,0,0,0,0,0,0,0",
     "S04_SIL_WINDOWS_UP": "$SCAN,4E1,0,1,40,0,0,0,0,0,0,0$DIAG,1,500$SCAN,4F1,0,1,40,0,0,0,0,0,0,0",
+    # Experiments: copies of frames the car sent at switch-off (0x4F9 = 01) and with hazards (0x4CE byte2 0A)
+    "S04_EXP_SWITCH_OFF": "$SCAN,4F9,0,1,1,0,0,0,0,0,0,0",
+    "S04_EXP_HAZARD": "$SCAN,4CE,0,8,0,0,A,0,1E,0,25,0",
     # Dash text via $MTFT (F7.0.83 handler FUN_0803663c; $MESG is a stub)
     "S04_DASH_MTFT": '$MTFT,"{text}",0,10',
     # Silence Suite's own S04 checker strings (ConnectivityCheckerResult.cs, VehicleType.CAR)
@@ -72,7 +75,7 @@ def test_no_forbidden_strings_in_definitions():
         for bad in ("$FACT", "$LOAD", "$DBUG", "$DIAG,3", "$SCAN,31A", "$SCAN,233", "$IPAD1", "$PORT1", "$APAD,"):
             assert bad not in cmd, name
         if "$SCAN" in cmd:
-            assert name == "S04_TRANSPORT_MODE" or name.startswith("S04_SIL_"), name
+            assert name == "S04_TRANSPORT_MODE" or name.startswith(("S04_SIL_", "S04_EXP_")), name
 
 
 @pytest.mark.parametrize("text,ok", [

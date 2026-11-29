@@ -245,5 +245,15 @@
         "maxretry": 1,
         "timeout": 60,
         "text_param": true
+    },
+    "S04_EXP_SWITCH_OFF": {
+        "command": "$SCAN,4F9,0,1,1,0,0,0,0,0,0,0\r\n",
+        "maxretry": 1,
+        "timeout": 60
+    },
+    "S04_EXP_HAZARD": {
+        "command": "$SCAN,4CE,0,8,0,0,A,0,1E,0,25,0\r\n",
+        "maxretry": 1,
+        "timeout": 60
     }
 }
