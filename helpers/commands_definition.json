@@ -255,5 +255,15 @@
         "command": "$SCAN,4CE,0,8,0,0,A,0,1E,0,25,0\r\n",
         "maxretry": 1,
         "timeout": 60
+    },
+    "S04_SIL_DOORS_LOCK_ON": {
+        "command": "$SCAN,4E0,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F0,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4C1,0,8,80,0,0,0,0,0,0,0\r\n",
+        "maxretry": 1,
+        "timeout": 60
+    },
+    "S04_SIL_DOORS_UNLOCK_ON": {
+        "command": "$SCAN,4E0,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F0,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4C1,0,8,40,0,0,0,0,0,0,0\r\n",
+        "maxretry": 1,
+        "timeout": 60
     }
 }
