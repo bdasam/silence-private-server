@@ -209,5 +209,25 @@
         "command": "$SCAN,4E1,0,1,80,0,0,0,0,0,0,0\r\n",
         "maxretry": 1,
         "timeout": 60
+    },
+    "S04_CAN_4E1": {
+        "command": "$RCAN,4E1\r\n",
+        "maxretry": 1,
+        "timeout": 60
+    },
+    "S04_CAN_4F1": {
+        "command": "$RCAN,4F1\r\n",
+        "maxretry": 1,
+        "timeout": 60
+    },
+    "S04_CAN_4E0": {
+        "command": "$RCAN,4E0\r\n",
+        "maxretry": 1,
+        "timeout": 60
+    },
+    "S04_CAN_4C0": {
+        "command": "$RCAN,4C0\r\n",
+        "maxretry": 1,
+        "timeout": 60
     }
 }
