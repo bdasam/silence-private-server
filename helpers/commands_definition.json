@@ -134,5 +134,15 @@
         "command": "$DIAG,1,500$STMS$SDIG,2,0\r\n",
         "maxretry": 1,
         "timeout": 60
+    },
+    "S04_CAN_2A9": {
+        "command": "$RCAN,2A9\r\n",
+        "maxretry": 1,
+        "timeout": 60
+    },
+    "S04_CAN_330": {
+        "command": "$RCAN,330\r\n",
+        "maxretry": 1,
+        "timeout": 60
     }
 }

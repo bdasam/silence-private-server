@@ -28,6 +28,7 @@ S04 = {
     "S04_MESSAGE": "$MESG,{text}, 5",
     "S04_POWER_ON": "$PUNL,1$DIAG,1,50$SDIG,2,1", "S04_POWER_OFF": "$SDIG,2,0",
     "S04_POWER_OFF_SILENCE": "$DIAG,1,500$STMS$SDIG,2,0",   # temporary AT406 page only
+    "S04_CAN_2A9": "$RCAN,2A9", "S04_CAN_330": "$RCAN,330",  # temporary AT406 page: CAN reads
     "S04_REBOOT": "$BOOT",
 }
 
