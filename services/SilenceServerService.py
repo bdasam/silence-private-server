@@ -186,6 +186,8 @@ class SilenceServerService(threading.Thread):
                 # Checking if we have any command to send to the scooter
                 while(self.commandService.commands_to_execute()):
                     command = self.commandService.get_next_command()
+                    if command is None:
+                        continue   # only expired commands were queued; none is sent
                     log.info(f"command to execute: {command.Code}")
                     try:
                         log.info(f"Sending command to scooter: {command.get_command()}")

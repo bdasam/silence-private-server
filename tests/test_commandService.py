@@ -128,17 +128,38 @@ def test_cleanup_queue_drops_expired_command(service, published):
                for _, kw in published)
 
 
-def test_get_next_command_reports_expired_command(service, published):
+def test_get_next_command_never_returns_an_expired_command(service, published):
+    """An expired command must never reach the car (it was reported as timed out:
+    sending it later would act on a car whose state nobody checked). 29 Nov 2026."""
     service.command_queue.put(expired_command())
 
     cmd = service.get_next_command()
 
-    # Current behaviour: the expired command is still returned (the
-    # caller re-checks the timeout), but the result must be published
-    # without raising.
-    assert cmd is not None
+    assert cmd is None
+    assert service.command_queue.qsize() == 0
     assert any("timeout" in kw.get("result", "").lower()
                for _, kw in published)
+
+
+def test_get_next_command_skips_expired_then_returns_live_one(service, published):
+    service.command_queue.put(expired_command())
+    live = Command("SYNC", CMD_CONFIG)
+    service.command_queue.put(live)
+
+    assert service.get_next_command() is live
+
+
+def test_app_function_commands_time_out_quickly():
+    """Car functions the apps run must expire fast, so a late delivery can't happen."""
+    import json
+    with open("helpers/commands_definition.json") as f:
+        d = json.load(f)
+    for name in ("S04_SIL_DOORS_LOCK", "S04_SIL_DOORS_UNLOCK", "S04_SIL_DOORS_LOCK_ON", "S04_SIL_DOORS_UNLOCK_ON",
+                 "S04_SIL_WINDOWS_UP", "S04_SIL_WINDOWS_DOWN", "S04_SIL_LEFT_WINDOWS_UP", "S04_SIL_LEFT_WINDOWS_DOWN",
+                 "S04_SIL_RIGHT_WINDOWS_UP", "S04_SIL_RIGHT_WINDOWS_DOWN", "S04_SIL_AC_COLD", "S04_SIL_AC_HEAT",
+                 "S04_SIL_AC_DEMIST", "S04_SIL_AC_OFF", "S04_POWER_ON", "S04_POWER_OFF", "S04_DASH_MTFT"):
+        assert d[name]["timeout"] <= 15, name
+        assert d[name]["maxretry"] == 1, name
 
 
 def test_get_next_command_empty_queue_returns_none(service):

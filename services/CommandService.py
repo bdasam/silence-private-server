@@ -106,9 +106,12 @@ class CommandService:
         while not self.command_queue.empty():
             next_command = self.command_queue.get()
             if (next_command.checkTimeout()):
+                # Never send an expired command: it was already reported as timed out, and
+                # acting on the car later would bypass every check made when it was sent.
                 log.error(f"Command timeout reached: {next_command.to_json()} ({self.IMEI})")
                 self.command_queue.task_done()
                 pub.sendMessage(imei_topic(TOPIC_COMMAND_RESULT, self.IMEI), command=next_command.Code, result=f"Command timeout reached, {next_command.to_json()} ({self.IMEI})")
+                continue
 
             return next_command
 
