@@ -151,12 +151,12 @@
         "timeout": 60
     },
     "S04_SIL_LOCK_FULL": {
-        "command": "$SDIG,2,1$DIAG,1,1000$SCAN,4E0,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F0,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4C1,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4E1,0,1,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F1,0,1,40,0,0,0,0,0,0,0$DIAG,1,5000$STMS$SDIG,2,0\r\n",
+        "command": "$SDIG,2,1$DIAG,1,1000$SCAN,4E0,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F0,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4C1,0,8,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4E1,0,1,40,0,0,0,0,0,0,0$DIAG,1,500$SCAN,4F1,0,1,40,0,0,0,0,0,0,0$DIAG,1,5000$STMS$SDIG,2,0\r\n",
         "maxretry": 1,
         "timeout": 60
     },
     "S04_SIL_UNLOCK_FULL": {
-        "command": "$SDIG,2,1$DIAG,1,1000$SCAN,4E0,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F0,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4C1,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4E1,0,1,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F1,0,1,80,0,0,0,0,0,0,0$DIAG,1,500$STMS$SDIG,2,0\r\n",
+        "command": "$SDIG,2,1$DIAG,1,1000$SCAN,4E0,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F0,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4C1,0,8,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4E1,0,1,80,0,0,0,0,0,0,0$DIAG,1,500$SCAN,4F1,0,1,80,0,0,0,0,0,0,0$DIAG,1,500$STMS$SDIG,2,0\r\n",
         "maxretry": 1,
         "timeout": 60
     },
@@ -231,12 +231,12 @@
         "timeout": 60
     },
     "S04_SIL_WINDOWS_DOWN": {
-        "command": "$SCAN,4E1,0,1,80,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F1,0,1,80,0,0,0,0,0,0,0\r\n",
+        "command": "$SCAN,4E1,0,1,80,0,0,0,0,0,0,0$DIAG,1,500$SCAN,4F1,0,1,80,0,0,0,0,0,0,0\r\n",
         "maxretry": 1,
         "timeout": 60
     },
     "S04_SIL_WINDOWS_UP": {
-        "command": "$SCAN,4E1,0,1,40,0,0,0,0,0,0,0$DIAG,1,50$SCAN,4F1,0,1,40,0,0,0,0,0,0,0\r\n",
+        "command": "$SCAN,4E1,0,1,40,0,0,0,0,0,0,0$DIAG,1,500$SCAN,4F1,0,1,40,0,0,0,0,0,0,0\r\n",
         "maxretry": 1,
         "timeout": 60
     },
