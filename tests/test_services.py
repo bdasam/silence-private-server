@@ -199,7 +199,7 @@ def test_get_next_command_timeout_without_nameerror(command_service):
     expired.TSInserted = time.time() - 999
     # Pre-fix the timeout log raised NameError.
     command = command_service.get_next_command()
-    assert command is expired
+    assert command is None   # 29 Nov 2026: expired commands are dropped, never sent
 
 
 def test_cleanup_queue_timeout_without_nameerror(command_service):
